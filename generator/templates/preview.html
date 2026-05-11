@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Preview</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            padding: 40px 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        /* --- UPDATED HEADER CSS --- */
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; /* Keeps items centered vertically */
+            gap: 20px; /* Ensures a strict gap between title and buttons */
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 20px; 
+            margin-bottom: 20px; 
+        }
+        .header h2 {
+            margin: 0;
+            flex-grow: 1; /* Allows title to take up remaining space */
+            word-break: break-word; /* Forces long words to wrap nicely */
+            line-height: 1.4;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px; /* Space between the two buttons */
+            flex-shrink: 0; /* PREVENTS buttons from squishing when title is long */
+        }
+        /* -------------------------- */
+
+        .content-box { 
+            background: #fafafa; 
+            padding: 30px; 
+            border-radius: 8px; 
+            border: 1px solid #ddd; 
+            line-height: 1.6; 
+            color: #333;
+        }
+        .content-box p { margin-top: 0; margin-bottom: 15px; }
+        .content-box h1, .content-box h2, .content-box h3 { margin-top: 25px; margin-bottom: 10px; color: #1a73e8; }
+        .content-box ul { margin-top: 0; margin-bottom: 15px; padding-left: 20px; }
+        .content-box li { margin-bottom: 5px; }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+            white-space: nowrap; /* Prevents text inside the button from wrapping */
+            text-align: center;
+        }
+        .btn-docx { background: #2b579a; } 
+        .btn-pdf { background: #d32f2f; } 
+        .btn-back { background: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="header">
+            <h2>📄 {{ doc.title }}</h2>
+            <div class="button-group">
+                <a href="{% url 'export_docx' doc.id %}" class="btn btn-docx">Download DOCX</a>
+                <a href="{% url 'export_pdf' doc.id %}" class="btn btn-pdf">Download PDF</a>
+            </div>
+        </div>
+
+        <h3>Generated Content:</h3>
+        
+        <div id="content-box" class="content-box"></div>
+        
+        <br>
+        <a href="{% url 'dashboard' %}" class="btn btn-back">← Generate Another</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        const rawText = "{{ doc.content|escapejs }}";
+        document.getElementById('content-box').innerHTML = marked.parse(rawText);
+    </script>
+
+</body>
+</html>

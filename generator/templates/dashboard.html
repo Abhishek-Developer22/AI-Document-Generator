@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Document Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: rgb(186, 191, 200);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 { margin-top: 0; color: #1a73e8; }
+        label { font-weight: bold; display: block; margin-top: 15px; margin-bottom: 5px; }
+        textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        textarea { resize: vertical; height: 120px; }
+        button {
+            width: 100%;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #1557b0; }
+        
+        /* Loading Spinner CSS */
+        #loading { display: none; text-align: center; margin-top: 20px; color: #555; }
+        .spinner {
+            border: 4px solid rgba(0,0,0,0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #1a73e8;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    
+    <div class="card">
+        <h2>AI Document Generator</h2>
+        <p>Enter a topic and let AI write a professional document for you.</p>
+
+        <form method="POST" onsubmit="showLoading()">
+            {% csrf_token %} <label for="doc_type">Document Type:</label>
+            <select name="doc_type" id="doc_type" required>
+                <option value="Resume">Resume</option>
+                <option value="Report">Report</option>
+                <option value="Cover Letter">Cover Letter</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Research Summary">Research Summary</option>
+            </select>
+
+            <label for="prompt">What is this document about?</label>
+            <textarea name="prompt" id="prompt" placeholder="E.g., A software engineer resume with 3 years of experience in Python and AI..." required></textarea>
+
+            <button type="submit" id="generate-btn">Generate Document</button>
+        </form>
+
+        <div id="loading">
+            <div class="spinner"></div>
+            <p><strong>Groq AI is thinking...</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function showLoading() {
+            document.getElementById('generate-btn').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
